@@ -136,7 +136,7 @@ def translate(root, lang, data):
 def metadata(head, lang, page, data):
     seo=data['seo'][page]; url=origin+paths[lang][page]
     head.children.extend(fragment('<title>'+html.escape(seo['title'])+'</title>'))
-    head.children.extend(fragment('<meta name="author" content="Clínica Dental Dra. Maday Pallares G."><meta name="theme-color" content="#072a63"><meta name="geo.region" content="CR-A"><meta name="geo.placename" content="Santa Clara, San Carlos, Alajuela"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'))
+    head.children.extend(fragment('<meta name="author" content="Clínica Dental Dra. Maday Pallares G."><meta name="theme-color" content="#072a63"><meta name="geo.region" content="CR-A"><meta name="geo.placename" content="Santa Clara, Florencia, San Carlos, Alajuela, Costa Rica"><meta name="geo.position" content="10.3615575;-84.4977497"><meta name="ICBM" content="10.3615575, -84.4977497"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'))
     def meta(key,value,prop=False): head.children.append(Node('meta', [('property' if prop else 'name',key),('content',value)]))
     meta('description',seo['description']); meta('robots','index, follow' if origin else 'noindex, nofollow')
     for key,value in {'title':seo['title'],'description':seo['description'],'type':'website','site_name':'Clínica Dental Dra. Maday Pallares G.','locale':'es_CR' if lang=='es' else 'en_US','locale:alternate':'en_US' if lang=='es' else 'es_CR','image:alt':seo['title'],'image:width':'1200','image:height':'630'}.items(): meta('og:'+key,value,True)
@@ -149,8 +149,29 @@ def metadata(head, lang, page, data):
         meta('og:url',url,True); meta('og:image',origin+f'/assets/og-{lang}.jpg',True); meta('twitter:image',origin+f'/assets/og-{lang}.jpg')
     else:
         meta('og:image',f'/assets/og-{lang}.jpg',True); meta('twitter:image',f'/assets/og-{lang}.jpg')
-    business={'@context':'https://schema.org','@graph':[{'@type':'Dentist','@id':(url+'#clinic'),'name':'Clínica Dental Dra. Maday Pallares G.','description':seo['description'],'telephone':'+50670162252','priceRange':'$$','address':{'@type':'PostalAddress','streetAddress':'Santa Clara, Florencia','addressLocality':'San Carlos','addressRegion':'Alajuela','postalCode':'21002','addressCountry':'CR'},'hasMap':data['clinic']['maps'],'areaServed':['San Carlos','Santa Clara','Florencia','Alajuela'],'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:30','closes':'18:30'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Saturday','opens':'10:00','closes':'15:00'}],'knowsLanguage':['es-CR','en']},{'@type':'WebSite','@id':(url+'#website'),'url':url,'name':'Clínica Dental Dra. Maday Pallares G.','inLanguage':data['locale']}]}
-    if origin: business['@graph'][0].update(url=url,logo=origin+'/assets/logo-clinica.png',image=origin+'/assets/dra-maday-pallares-960.webp'); business['@graph'][1]['url']=origin+paths[lang]['home']
+    base=origin or ''
+    clinic_id=base+'/#clinic'; doctor_id=base+'/#dra-maday-pallares'
+    strip=lambda value: re.sub(r'<[^>]+>','',value)
+    clinic={'@type':'Dentist','@id':clinic_id,'name':'Clínica Dental Dra. Maday Pallares G.','alternateName':'Clínica Dental Dra. Maday Pallares González',
+        'description':seo['description'],'telephone':'+50670162252','priceRange':'$$',
+        'address':{'@type':'PostalAddress','streetAddress':'Santa Clara, Florencia','addressLocality':'San Carlos','addressRegion':'Alajuela','postalCode':'21002','addressCountry':'CR'},
+        'geo':{'@type':'GeoCoordinates','latitude':10.3615575,'longitude':-84.4977497},
+        'hasMap':data['clinic']['maps'],
+        'sameAs':[data['clinic']['maps'],'https://ul.waze.com/ul?place=ChIJq6qqqnFuoI8RWuKAmCNjJdI&ll=10.36155750,-84.49774970&navigate=yes'],
+        'areaServed':[{'@type':'Place','name':'Santa Clara, Florencia'},{'@type':'Place','name':'Florencia, San Carlos'},{'@type':'AdministrativeArea','name':'San Carlos, Alajuela'},{'@type':'AdministrativeArea','name':'Alajuela, Costa Rica'}],
+        'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:30','closes':'18:30'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Saturday','opens':'10:00','closes':'15:00'}],
+        'isAcceptingNewPatients':True,'knowsLanguage':['es-CR','en'],
+        'potentialAction':{'@type':'ReserveAction','target':data['clinic']['booking'],'name':data['ui']['booking']},
+        'employee':{'@id':doctor_id},
+        'hasOfferCatalog':{'@type':'OfferCatalog','name':data['ui']['servicesCarousel'],'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':title,'description':description,'serviceType':category,'provider':{'@id':clinic_id},'areaServed':'San Carlos, Alajuela, Costa Rica'}} for title,description,category,_ in data['services']]}}
+    doctor={'@type':'Person','@id':doctor_id,'name':'Maday Pallares González','honorificPrefix':'Dra.' if lang=='es' else 'Dr.','jobTitle':data['ui']['specialty'],'worksFor':{'@id':clinic_id},'knowsAbout':[title for title,*_ in data['services']]}
+    faq={'@type':'FAQPage','@id':url+'#faq','inLanguage':data['locale'],'mainEntity':[{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':strip(answer)}} for question,answer in data['faqs']]}
+    website={'@type':'WebSite','@id':base+'/#website','url':url,'name':'Clínica Dental Dra. Maday Pallares G.','inLanguage':['es-CR','en'],'publisher':{'@id':clinic_id}}
+    webpage={'@type':'WebPage','@id':url+'#webpage','url':url,'name':seo['title'],'description':seo['description'],'inLanguage':data['locale'],'isPartOf':{'@id':base+'/#website'},'about':{'@id':clinic_id},'mainEntity':{'@id':clinic_id}}
+    if origin:
+        clinic.update(url=origin+paths[lang]['home'],logo=origin+'/assets/logo-clinica.png',image=[origin+'/assets/fachada-clinica-1600.jpg',origin+'/assets/atencion-dental-960.webp',origin+'/assets/dra-maday-pallares-960.webp'])
+        doctor['image']=origin+'/assets/dra-maday-pallares-960.webp'; website['url']=origin+'/'
+    business={'@context':'https://schema.org','@graph':[clinic,doctor,website,webpage,faq]}
     head.children.append(Node('script',[('type','application/ld+json')],[json.dumps(business,ensure_ascii=False)]))
 
 def render(lang,page):
@@ -217,9 +238,48 @@ for lang in ('es','en'):
     legacy.write_text(redirect)
     if lang=='es': (ROOT/'servicios/index.html').write_text(redirect)
 if missing: raise SystemExit('Missing translations: '+repr(sorted(missing)))
-urls=[origin+paths[lang]['home'] for lang in paths]
-xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-if origin: xml+=''.join('<url><loc>'+html.escape(url)+'</loc></url>' for url in urls)
+today=date.today().isoformat()
+xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+if origin:
+    alternates=''.join(f'<xhtml:link rel="alternate" hreflang="{locales[code]["locale"]}" href="{html.escape(origin+paths[code]["home"])}"/>' for code in paths)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(origin+paths["es"]["home"])}"/>'
+    xml+=''.join(f'<url><loc>{html.escape(origin+paths[lang]["home"])}</loc><lastmod>{today}</lastmod>{alternates}</url>' for lang in paths)
 (ROOT/'sitemap.xml').write_text(xml+'</urlset>\n')
-(ROOT/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nDisallow: /templates/\nDisallow: /locales/\nDisallow: /scripts/\nSitemap: '+origin+'/sitemap.xml\n' if origin else 'Disallow: /\n'))
+# Search engines and AI assistants (search, answers and training) may read the public site.
+crawlers=['Googlebot','Bingbot','Google-Extended','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Applebot','Applebot-Extended','DuckAssistBot','Meta-ExternalAgent','Amazonbot','CCBot']
+private='Disallow: /templates/\nDisallow: /locales/\nDisallow: /scripts/\n'
+robots=''.join(f'User-agent: {bot}\n' for bot in crawlers)+'Allow: /\n'+private+'\nUser-agent: *\nAllow: /\n'+private+'\nSitemap: '+origin+'/sitemap.xml\n' if origin else 'User-agent: *\nDisallow: /\n'
+(ROOT/'robots.txt').write_text(robots)
+es,en=locales['es'],locales['en']
+link=lambda lang: (origin or '')+paths[lang]['home']
+llms=f"""# Clínica Dental Dra. Maday Pallares G.
+
+> Clínica dental (consultorio odontológico) en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Odontología general y estética para niños, adultos y adultos mayores, atendida por la Dra. Maday Pallares González, cirujana dentista con más de 27 años de experiencia.
+> Dental clinic in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. General and cosmetic dentistry for children, adults and older adults, provided by Dr. Maday Pallares González, a dental surgeon with over 27 years of experience.
+
+## Datos de contacto / Contact
+- Teléfono / Phone: +506 7016 2252
+- WhatsApp: {es['clinic']['whatsapp']}
+- Agendar valoración en línea / Book online: {es['clinic']['booking']}
+- Dirección / Address: Santa Clara, Florencia, San Carlos, Alajuela, Costa Rica, 21002. Edificio turquesa con el rótulo «Clínica Dental» (turquoise building with the "Clínica Dental" sign).
+- Coordenadas / Coordinates: 10.3615575, -84.4977497
+- Google Maps: {es['clinic']['maps']}
+- Waze: https://ul.waze.com/ul?place=ChIJq6qqqnFuoI8RWuKAmCNjJdI&ll=10.36155750,-84.49774970&navigate=yes
+
+## Horario / Opening hours
+- Lunes a viernes / Monday–Friday: 9:30 a.m. – 6:30 p.m.
+- Sábado / Saturday: 10:00 a.m. – 3:00 p.m.
+- Domingo / Sunday: cerrado / closed
+- Emergencias dentales y citas el mismo día según disponibilidad / Dental emergencies and same-day appointments when available.
+
+## Servicios / Services
+"""+''.join(f"- {s_es[0]} / {s_en[0]}: {s_es[1]}\n" for s_es,s_en in zip(es['services'],en['services']))+"""
+## Preguntas frecuentes
+"""+''.join(f"- {q}: {re.sub(r'<[^>]+>','',a)}\n" for q,a in es['faqs'])+"""
+## Frequently asked questions
+"""+''.join(f"- {q}: {re.sub(r'<[^>]+>','',a)}\n" for q,a in en['faqs'])+f"""
+## Páginas / Pages
+- Sitio en español: {link('es')}
+- English site: {link('en')}
+"""
+(ROOT/'llms.txt').write_text(llms)
 print('Built two localized home pages, root alias and legacy service redirects.' + (' Production SEO enabled.' if origin else ' Development build: noindex until SITE_URL is supplied.'))

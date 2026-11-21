@@ -146,3 +146,10 @@ em{font-weight:500;font-style:italic;font-size:1.08em}
 .hero-progress button.is-active i{animation:hero-fill var(--hero-interval,6s) linear forwards}
 .hero-progress button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 @keyframes hero-fill{from{width:0}to{width:100%}}
+
+/* Plain-language clinic summary: who, where, what, when. */
+.clinic-info{background:#f5f4f0}
+.clinic-info-copy{max-width:780px}
+.clinic-info-copy h2{font-size:clamp(37px,4.2vw,58px)}
+.clinic-info-copy p{color:var(--muted);font-size:16px;line-height:1.8;margin:0 0 18px}
+@media (max-width:680px){.clinic-info{padding:72px 0}.clinic-info-copy p{font-size:15px}}

@@ -216,7 +216,14 @@
     "Retenedores dentales": "Dental Retainers",
     "Diseñamos retenedores personalizados para ayudar a mantener la posición de los dientes después de un tratamiento de ortodoncia. Cada retenedor se adapta a las necesidades del paciente, con indicaciones específicas para conservar los resultados obtenidos.": "We design custom retainers to help maintain the position of your teeth after orthodontic treatment. Each retainer is tailored to your needs, with specific care and wear instructions to help preserve your results.",
     "Fachada de la Clínica Dental Dra. Maday Pallares en Santa Clara, San Carlos": "Front of Clínica Dental Dra. Maday Pallares in Santa Clara, San Carlos",
-    "Buscanos en el edificio turquesa con el rótulo «Clínica Dental».": "Look for the turquoise building with the “Clínica Dental” sign."
+    "Buscanos en el edificio turquesa con el rótulo «Clínica Dental».": "Look for the turquoise building with the “Clínica Dental” sign.",
+    "Dentista en San Carlos, Alajuela": "Dentist in San Carlos, Alajuela",
+    "Sobre la clínica": "About the clinic",
+    "Tu clínica dental en": "Your dental clinic in",
+    "La clínica": "The Clinic",
+    "La Clínica Dental Dra. Maday Pallares G. es un consultorio odontológico ubicado en Santa Clara de Florencia, en el cantón de San Carlos, provincia de Alajuela, Costa Rica. Te atiende directamente la Dra. Maday Pallares González, cirujana dentista con más de 27 años de experiencia, que brinda atención a niños, adultos y adultos mayores.": "Clínica Dental Dra. Maday Pallares G. is a dental practice in Santa Clara de Florencia, in the canton of San Carlos, Alajuela province, Costa Rica. You are seen directly by Dr. Maday Pallares González, a dental surgeon with over 27 years of experience who treats children, adults and older adults.",
+    "Ofrecemos valoración odontológica, limpieza dental, calzas y restauraciones, tratamiento de nervio (endodoncia), coronas, prótesis fijas y removibles, blanqueamiento y carillas, férulas para el bruxismo y retenedores. Atendemos emergencias dentales y damos citas el mismo día según disponibilidad.": "We offer dental assessments, cleanings, fillings and restorations, root canal treatment (endodontics), crowns, fixed and removable prosthetics, teeth whitening and veneers, bruxism splints and retainers. We see dental emergencies and offer same-day appointments when available.",
+    "Horario: lunes a viernes de 9:30 a.m. a 6:30 p.m. y sábados de 10:00 a.m. a 3:00 p.m. Podés agendar tu valoración en línea, escribirnos por WhatsApp o llamar al +506 7016 2252.": "Hours: Monday to Friday 9:30 AM – 6:30 PM and Saturday 10:00 AM – 3:00 PM. Book your assessment online, message us on WhatsApp or call +506 7016 2252."
   },
   "faqs": [
     [
@@ -238,12 +245,24 @@
     [
       "Do you offer financing or accept insurance?",
       "We treat private patients and do not offer formal financing. During your assessment, we can discuss treatment options that suit your needs and budget."
+    ],
+    [
+      "What dental treatments do you offer?",
+      "Dental cleanings, fillings and restorations, root canal treatment (endodontics), crowns, fixed and removable prosthetics, teeth whitening, veneers (composite resin, lithium disilicate, porcelain and zirconia), bruxism splints and retainers. Every treatment starts with a dental assessment."
+    ],
+    [
+      "Where is the dental clinic located?",
+      "We are in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica (postal code 21002), in the turquoise building with the “Clínica Dental” sign. Get directions with <a href=\"https://maps.app.goo.gl/nrbAGGtPuwfUmhJj9\">Google Maps</a> or <a href=\"https://ul.waze.com/ul?place=ChIJq6qqqnFuoI8RWuKAmCNjJdI&ll=10.36155750,-84.49774970&navigate=yes\">Waze</a>."
+    ],
+    [
+      "What are your opening hours?",
+      "We are open Monday to Friday from 9:30 AM to 6:30 PM and Saturday from 10:00 AM to 3:00 PM. The clinic is closed on Sundays."
     ]
   ],
   "seo": {
     "home": {
       "title": "Dentist in San Carlos, Costa Rica | Dr. Maday Pallares",
-      "description": "Dental clinic in San Carlos, Costa Rica. Over 27 years of experience in general dentistry, restorations, prosthetics, and cosmetic dental care. Book an appointment."
+      "description": "Dental clinic in Santa Clara, San Carlos, Alajuela. Cleanings, fillings, root canals, crowns, dentures and veneers. Emergency and same-day appointments."
     },
     "services": {
       "title": "Dental Services in San Carlos | Dr. Maday Pallares",
