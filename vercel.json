@@ -5,13 +5,28 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/servicios",
-      "destination": "/es/#servicios",
+      "destination": "/#servicios",
       "permanent": true
     },
     {
       "source": "/es/servicios",
-      "destination": "/es/#servicios",
+      "destination": "/#servicios",
       "permanent": true
     },
     {

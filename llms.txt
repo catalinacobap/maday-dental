@@ -52,5 +52,5 @@
 - What are your opening hours?: We are open Monday to Friday from 9:30 AM to 6:30 PM and Saturday from 10:00 AM to 3:00 PM. The clinic is closed on Sundays.
 
 ## Páginas / Pages
-- Sitio en español: /es/
-- English site: /en/
+- Sitio en español: https://www.dramadaypallares.com/
+- English site: https://www.dramadaypallares.com/en/

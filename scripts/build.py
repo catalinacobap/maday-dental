@@ -67,7 +67,7 @@ elif '--production' in sys.argv:
     raise SystemExit('Missing SITE_URL. Set the real production domain (or let Vercel provide VERCEL_PROJECT_PRODUCTION_URL) before building for publication.')
 
 locales = {lang:json.loads((ROOT/'locales'/f'{lang}.json').read_text()) for lang in ('es','en')}
-paths = {'es': {'home':'/es/','services':'/es/#servicios'}, 'en': {'home':'/en/','services':'/en/#servicios'}}
+paths = {'es': {'home':'/','services':'/#servicios'}, 'en': {'home':'/en/','services':'/en/#servicios'}}
 missing = set()
 
 def prepare(page):
@@ -229,7 +229,10 @@ for lang in ('es','en'):
     output=render(lang,'home')
     target=ROOT/paths[lang]['home'].strip('/')/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True); target.write_text(output)
-    if lang=='es': (ROOT/'index.html').write_text(output)
+    # Spanish lives at the bare domain; /es/ is only a legacy alias (301 on Vercel, refresh locally).
+    if lang=='es':
+        alias=f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{origin}/"><meta http-equiv="refresh" content="0;url=/"><title>Clínica Dental</title></head><body><a href="/">Clínica Dental</a></body></html>'
+        (ROOT/'es').mkdir(exist_ok=True); (ROOT/'es/index.html').write_text(alias)
     # Keep old bookmarks working on static hosts and the local development server.
     destination=paths[lang]['services']
     label=locales[lang]['ui']['allServices']
