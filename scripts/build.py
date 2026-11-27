@@ -121,7 +121,11 @@ def prepare(page):
         map_node.tag,map_node.attrs,map_node.children=replacement.tag,replacement.attrs,replacement.children
         for image in [n for n in root.walk() if n.tag=='img' and 'assets/' in n.attrs.get('src','') and 'logo' not in n.attrs['src'] and 'fachada' not in n.attrs['src']]:
             hero='atencion' in image.attrs['src']; stem='atencion-dental' if hero else 'dra-maday-pallares'
-            image.attrs.update(src=f'/assets/{stem}-960.webp',srcset=f'/assets/{stem}-480.webp 480w, /assets/{stem}-960.webp 960w',sizes='(max-width: 680px) calc(100vw - 40px), (max-width: 1200px) 45vw, 560px')
+            image.attrs.update(src=f'/assets/{stem}-960.webp',srcset=f'/assets/{stem}-480.webp 480w, /assets/{stem}-720.webp 720w, /assets/{stem}-960.webp 960w',sizes='(max-width: 680px) calc(100vw - 40px), (max-width: 1200px) 45vw, 560px')
+            if hero:
+                # Let the browser fetch the LCP photo while CSS is still downloading.
+                viewport=next(i for i,n in enumerate(head.children) if isinstance(n,Node) and n.attrs.get('name')=='viewport')
+                head.children.insert(viewport+1,Node('link',[('rel','preload'),('as','image'),('href',image.attrs['src']),('imagesrcset',image.attrs['srcset']),('imagesizes',image.attrs['sizes']),('fetchpriority','high')]))
             image.attrs['alt']='Atención odontológica en la clínica de la Dra. Maday Pallares en San Carlos' if hero else 'Dra. Maday Pallares González en su consultorio dental en San Carlos'
     return root
 
@@ -256,6 +260,8 @@ def render(lang,page,service=None):
         find(root,lambda n:n.has('results-count')).children=[f"{len(data['services'])} {data['ui']['treatments']}"]
     if page=='service':
         find(root,lambda n:n.tag=='main').children=service_main(lang,service)
+        head=find(root,lambda n:n.tag=='head')  # Treatment pages do not show the home hero photo.
+        head.children=[n for n in head.children if not (isinstance(n,Node) and n.attrs.get('rel')=='preload')]
     metadata(find(root,lambda n:n.tag=='head'),lang,page,data,service)
     body=find(root,lambda n:n.tag=='body')
     payload={key:data[key] for key in ('locale','clinic','faqs','services','categories','ui')}

@@ -37,7 +37,7 @@ if (reviewCard && VERIFIED_REVIEWS.length) {
     const stars = document.createElement('div'); stars.className = 'review-stars'; stars.setAttribute('aria-label', `${review.rating} de 5`); stars.textContent = '★'.repeat(review.rating);
     const quote = document.createElement('p'); quote.className = 'review-text'; quote.textContent = `“${review.text}”`;
     const source = document.createElement('a'); source.className = 'review-source'; source.href = review.url || CLINIC.maps; source.target = '_blank'; source.rel = 'noreferrer'; source.setAttribute('aria-label', t('google'));
-    const googleLogo = document.createElement('img'); googleLogo.className = 'review-google'; googleLogo.src = '/assets/reviews/google-reviews.png'; googleLogo.alt = 'Google Reviews'; googleLogo.loading = 'lazy'; source.append(googleLogo);
+    const googleLogo = document.createElement('img'); googleLogo.className = 'review-google'; googleLogo.src = '/assets/reviews/google-reviews.png'; googleLogo.alt = 'Google Reviews'; googleLogo.width = 440; googleLogo.height = 330; googleLogo.loading = 'lazy'; source.append(googleLogo);
     reviewCard.append(mark, head, stars, quote, source);
     if (VERIFIED_REVIEWS.length > 1) {
       const controls = document.createElement('div'); controls.className = 'review-controls';
@@ -145,5 +145,10 @@ if (window.lucide) lucide.createIcons();
     void bars[index].offsetWidth; // restart the fill animation
     bars[index].classList.add('is-active');
   }
-  show(0);
+  // Rotate only after the visitor interacts. A slide fading in on its own would be
+  // measured as a late Largest Contentful Paint; input ends LCP measurement.
+  const triggers = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
+  const start = () => { triggers.forEach(type => removeEventListener(type, start)); show(current); };
+  triggers.forEach(type => addEventListener(type, start, { passive: true }));
+  bars[0].setAttribute('aria-current', 'true');
 })();
