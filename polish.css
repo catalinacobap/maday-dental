@@ -153,3 +153,37 @@ em{font-weight:500;font-style:italic;font-size:1.08em}
 .clinic-info-copy h2{font-size:clamp(37px,4.2vw,58px)}
 .clinic-info-copy p{color:var(--muted);font-size:16px;line-height:1.8;margin:0 0 18px}
 @media (max-width:680px){.clinic-info{padding:72px 0}.clinic-info-copy p{font-size:15px}}
+/* Treatment pages */
+.service-hero{padding:40px 0 64px}
+.service-hero .breadcrumb ol{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#b9cfe0}
+.service-hero .breadcrumb li+li::before{content:"/";margin-right:8px;opacity:.6}
+.service-hero .breadcrumb a{color:#d7e6f2;text-decoration:none}
+.service-hero .breadcrumb a:hover{text-decoration:underline}
+.service-kicker{margin:0;color:#81c0df;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.service-hero h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:500;max-width:820px;margin:14px 0 18px}
+.service-lead{max-width:760px;color:#d7e6f2;font-size:18px;line-height:1.65;margin:0 0 28px}
+.service-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+.service-article h2,.service-aside h2,.service-related h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;line-height:1.2;margin:0 0 16px;color:var(--navy)}
+.service-article h2:not(:first-child){margin-top:44px}
+.service-article ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.service-article p{margin:0 0 14px}
+.service-doctor{margin-top:28px!important;padding:18px 20px;border-left:3px solid var(--blue);background:#eaf3fa;border-radius:0 12px 12px 0}
+.service-faq{display:grid;gap:10px}
+.service-faq details{background:#eaf3fa;border-radius:14px;padding:0 22px}
+.service-faq summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--ink)}
+.service-faq details p{margin:0;padding-bottom:18px;color:var(--muted)}
+.service-aside{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;font-size:15px}
+.service-aside h2{font-size:20px}
+.service-aside h3{font-size:15px;margin:18px 0 6px;color:var(--navy)}
+.service-aside ul{list-style:none;margin:0 0 18px;padding:0}
+.service-aside a:not(.button){color:#257eaf}
+.service-cta-box{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.service-cta-box p{color:var(--muted);font-size:14px}
+.service-related{padding-top:0}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.related-card{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:16px;background:#eef6fa;color:var(--ink);text-decoration:none}
+.related-card span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#528cad}
+.related-card strong{font-weight:600;font-size:17px}
+.related-card:hover{background:#e1eff7}
+.related-all{display:inline-block;margin-top:20px;color:#257eaf;font-weight:600}
+@media(max-width:900px){.service-grid{grid-template-columns:1fr;gap:36px}.service-aside{position:static}}

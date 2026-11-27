@@ -1,0 +1,432 @@
+{
+  "es": {
+    "base": "/servicios/",
+    "ui": {
+      "home": "Inicio",
+      "services": "Servicios",
+      "kicker": "Dentista en San Carlos, Alajuela",
+      "faqTitle": "Preguntas frecuentes",
+      "relatedTitle": "Otros tratamientos en la clínica",
+      "asideTitle": "Dónde te atendemos",
+      "address": "Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica, 21002. Edificio turquesa con el rótulo «Clínica Dental».",
+      "hoursTitle": "Horario",
+      "hours": ["Lunes a viernes: 9:30 a.m. – 6:30 p.m.", "Sábado: 10:00 a.m. – 3:00 p.m.", "Domingo: cerrado"],
+      "phone": "Teléfono",
+      "ctaTitle": "Agendá tu valoración",
+      "ctaText": "Todo tratamiento empieza con una valoración odontológica con la Dra. Maday Pallares González, cirujana dentista con más de 27 años de experiencia. Atendemos emergencias y damos citas el mismo día según disponibilidad.",
+      "doctorLine": "Te atiende directamente la Dra. Maday Pallares González, cirujana dentista con más de 27 años de experiencia en odontología general y estética, en Santa Clara de Florencia, San Carlos.",
+      "maps": "Ver en Google Maps",
+      "cardHint": "Ver tratamiento"
+    },
+    "items": [
+      {
+        "slug": "limpieza-dental",
+        "name": "Limpieza dental",
+        "title": "Limpieza dental en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Limpieza dental profesional en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Eliminación de sarro, placa y manchas. Agendá tu cita.",
+        "h1": "Limpieza dental en San Carlos, Alajuela",
+        "intro": "La limpieza dental profesional elimina el sarro, la placa bacteriana y las manchas superficiales que el cepillo y el hilo dental no logran quitar. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, la realizamos a niños, adultos y adultos mayores.",
+        "whenTitle": "¿Cuándo conviene hacerse una limpieza dental?",
+        "when": ["Cuando notás sarro (depósitos duros amarillentos o café) cerca de las encías.", "Si te sangran las encías al cepillarte o tenés mal aliento persistente.", "Si tenés manchas por café, té, vino o tabaco.", "Como parte de tus controles preventivos; la doctora te indica cada cuánto según el estado de tus dientes y encías."],
+        "howTitle": "Cómo es la limpieza dental en la clínica",
+        "how": ["Primero revisamos dientes y encías para confirmar que una limpieza es lo que necesitás y detectar caries u otros problemas a tiempo.", "Luego retiramos el sarro y la placa, pulimos la superficie de los dientes para quitar manchas superficiales y te damos recomendaciones de cepillado e higiene para tu caso."],
+        "faqs": [
+          ["¿La limpieza dental duele?", "En la mayoría de los casos es una molestia leve. Si tenés las encías inflamadas o sensibilidad, avisanos y adaptamos el procedimiento para que estés lo más cómodo posible."],
+          ["¿La limpieza dental blanquea los dientes?", "Quita manchas superficiales y devuelve el brillo natural, pero no cambia el color del diente. Para aclarar el tono existe el blanqueamiento dental, que también ofrecemos."],
+          ["¿Atienden niños para limpieza?", "Sí, atendemos niños, adultos y adultos mayores. No atendemos bebés."]
+        ],
+        "related": [8, 1, 3]
+      },
+      {
+        "slug": "calzas-y-restauraciones",
+        "name": "Calzas y restauraciones",
+        "title": "Calzas dentales en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Calzas y restauraciones dentales para caries, fracturas y desgaste en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Calzas y restauraciones dentales en San Carlos, Alajuela",
+        "intro": "Una calza (restauración u obturación) repara un diente dañado por caries, fractura o desgaste y le devuelve su forma, su función y una apariencia natural. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, usamos materiales restauradores de alta calidad del color del diente.",
+        "whenTitle": "¿Cuándo se necesita una calza?",
+        "when": ["Cuando hay una caries que todavía no ha llegado al nervio.", "Si un diente se quebró o se le cayó un pedazo.", "Si una calza vieja está desgastada, filtrada o se despegó.", "Cuando hay sensibilidad al frío o al dulce causada por desgaste o caries."],
+        "howTitle": "Cómo hacemos una calza",
+        "how": ["Valoramos el diente para definir si una calza es suficiente o si el daño requiere otro tratamiento, como una corona o una endodoncia.", "Retiramos el tejido dañado, colocamos el material restaurador y le damos forma para que la mordida quede cómoda y el diente se vea natural."],
+        "faqs": [
+          ["¿Las calzas son del color del diente?", "Sí. Trabajamos con materiales estéticos que se parecen al color natural de tus dientes."],
+          ["¿Qué pasa si no me trato una caries?", "La caries avanza con el tiempo. Si llega al nervio puede causar dolor o infección y entonces suele requerirse una endodoncia. Tratarla temprano casi siempre es más sencillo."],
+          ["¿Cuánto cuesta una calza?", "Depende del tamaño de la lesión y del diente. Después de la valoración te explicamos las opciones y el presupuesto. Podés consultarnos por WhatsApp antes de agendar."]
+        ],
+        "related": [5, 6, 8]
+      },
+      {
+        "slug": "protesis-dentales",
+        "name": "Prótesis dentales",
+        "title": "Prótesis dentales en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Prótesis dentales fijas y removibles para reemplazar dientes perdidos en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Prótesis dentales en San Carlos, Alajuela",
+        "intro": "Las prótesis dentales reemplazan dientes perdidos para recuperar la masticación, la pronunciación y la estética de la sonrisa. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, ofrecemos prótesis fijas y removibles adaptadas a cada paciente.",
+        "whenTitle": "¿Cuándo se recomienda una prótesis dental?",
+        "when": ["Cuando falta uno o varios dientes.", "Si te cuesta masticar o hablar por los espacios.", "Si tu prótesis actual está floja, quebrada o ya no ajusta bien.", "Cuando los dientes vecinos empiezan a moverse hacia el espacio vacío."],
+        "howTitle": "Prótesis fija o removible",
+        "how": ["Una prótesis fija (como un puente) va cementada y no se quita. Una prótesis removible, parcial o total, se puede retirar para limpiarla.", "En la valoración revisamos tus dientes, encías y mordida y te explicamos qué opción conviene en tu caso, con sus ventajas, cuidados y presupuesto."],
+        "faqs": [
+          ["¿Cuál es mejor, una prótesis fija o una removible?", "Depende de cuántos dientes faltan, del estado de los dientes que quedan y de tus preferencias. La doctora te explica las alternativas durante la valoración."],
+          ["¿Pueden arreglar o ajustar una prótesis que ya tengo?", "Valoramos la prótesis y te decimos si se puede ajustar o reparar, o si conviene hacer una nueva."],
+          ["¿Atienden adultos mayores?", "Sí. Atendemos niños, adultos y adultos mayores."]
+        ],
+        "related": [7, 4, 6]
+      },
+      {
+        "slug": "estetica-dental",
+        "name": "Estética dental: blanqueamiento y carillas",
+        "title": "Carillas y blanqueamiento en San Carlos | Dra. Maday Pallares",
+        "description": "Blanqueamiento dental y carillas de resina, disilicato de litio, porcelana y zirconia en San Carlos, Alajuela, Costa Rica. Agendá tu valoración estética.",
+        "h1": "Estética dental en San Carlos: blanqueamiento y carillas",
+        "intro": "Ofrecemos blanqueamiento dental y carillas para mejorar el color, la forma y la armonía de la sonrisa. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, trabajamos carillas de resina, disilicato de litio, porcelana feldespática y zirconia, y carillas ultrafinas sin preparación dental cuando el caso lo permite.",
+        "whenTitle": "¿Qué se puede mejorar con estética dental?",
+        "when": ["Dientes amarillentos u oscurecidos (blanqueamiento).", "Dientes con manchas que no salen con la limpieza.", "Dientes desgastados, quebrados o con forma irregular (carillas).", "Espacios pequeños entre dientes o diferencias de tamaño."],
+        "howTitle": "Cómo elegimos el tratamiento",
+        "how": ["Cada material tiene ventajas distintas en estética, resistencia y presupuesto. En la valoración revisamos la salud de tus dientes y encías, conversamos sobre el resultado que buscás y te recomendamos la opción adecuada.", "Buscamos resultados naturales y armoniosos con tu rostro, no dientes que se vean artificiales."],
+        "faqs": [
+          ["¿Qué tipos de carillas ofrecen?", "Carillas de resina, disilicato de litio, porcelana feldespática y zirconia. También carillas ultrafinas sin preparación dental cuando el caso lo permite."],
+          ["¿El blanqueamiento daña los dientes?", "Realizado y supervisado por una dentista, el blanqueamiento es un tratamiento seguro. Puede causar sensibilidad temporal; antes de hacerlo revisamos que tus dientes y encías estén sanos."],
+          ["¿Las calzas o coronas se blanquean?", "No. El blanqueamiento solo aclara el diente natural. Si tenés restauraciones visibles, te explicamos cómo lograr un color parejo."]
+        ],
+        "related": [0, 6, 1]
+      },
+      {
+        "slug": "protesis-removibles",
+        "name": "Prótesis removibles",
+        "title": "Prótesis removibles en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Prótesis removibles parciales y totales (dentaduras) en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Prótesis removibles parciales y totales en San Carlos",
+        "intro": "Una prótesis removible reemplaza varios dientes o todos los dientes de una arcada y se puede retirar para limpiarla. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, elaboramos prótesis parciales y totales con diferentes materiales según las necesidades de cada paciente.",
+        "whenTitle": "¿Para quién es una prótesis removible?",
+        "when": ["Personas a las que les faltan varios dientes (prótesis parcial).", "Personas que perdieron todos los dientes de arriba o de abajo (prótesis total o dentadura).", "Quienes tienen una dentadura vieja que ya no ajusta o les lastima."],
+        "howTitle": "Cómo es el proceso",
+        "how": ["Valoramos tu boca, tomamos registros y definimos el tipo de prótesis y el material más conveniente.", "La prótesis se prueba y se ajusta para que quede cómoda, estable y con una apariencia natural. Te explicamos cómo limpiarla y cuidarla."],
+        "faqs": [
+          ["¿Cuál es la diferencia entre una prótesis parcial y una total?", "La parcial reemplaza algunos dientes y se apoya en los dientes que quedan. La total reemplaza todos los dientes de una arcada."],
+          ["¿Es normal sentir molestias al empezar a usarla?", "Al principio es común necesitar un periodo de adaptación. Si la prótesis lastima o se mueve, la revisamos y la ajustamos."]
+        ],
+        "related": [2, 7, 8]
+      },
+      {
+        "slug": "endodoncia",
+        "name": "Tratamiento de nervio (endodoncia)",
+        "title": "Endodoncia en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Tratamiento de nervio (endodoncia) en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Alivia el dolor y conserva tu diente. Atendemos emergencias.",
+        "h1": "Endodoncia (tratamiento de nervio) en San Carlos, Alajuela",
+        "intro": "La endodoncia, o tratamiento de nervio, trata un diente cuyo nervio está afectado por caries profunda, infección o un golpe. Busca aliviar el dolor, tratar la infección y conservar el diente natural siempre que sea posible. La realizamos en la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos.",
+        "whenTitle": "Señales de que podrías necesitar una endodoncia",
+        "when": ["Dolor de muela fuerte o que te despierta en la noche.", "Sensibilidad al frío o al calor que dura después de comer o beber.", "Encía inflamada o con una bolita cerca de un diente.", "Un diente que se oscureció después de un golpe."],
+        "howTitle": "Cómo es el tratamiento",
+        "how": ["Primero confirmamos el diagnóstico en la valoración. Con anestesia local, limpiamos el interior del diente, desinfectamos los conductos y los sellamos.", "Según el caso puede requerir una o más citas. Después, el diente suele necesitar una restauración o una corona para protegerlo."],
+        "faqs": [
+          ["¿La endodoncia duele?", "Se hace con anestesia local, así que durante el procedimiento no deberías sentir dolor. Es normal tener alguna molestia unos días después; te indicamos cómo manejarla."],
+          ["¿Atienden dolor de muela de emergencia?", "Sí, atendemos emergencias dentales y damos citas el mismo día según disponibilidad. Escribinos por WhatsApp o llamá al +506 7016 2252."],
+          ["¿Es mejor sacar el diente que hacer una endodoncia?", "Siempre que se pueda, conservar el diente natural es preferible. En la valoración te explicamos si el diente se puede salvar."]
+        ],
+        "related": [6, 1, 8]
+      },
+      {
+        "slug": "coronas-dentales",
+        "name": "Coronas dentales",
+        "title": "Coronas dentales en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Coronas dentales para dientes debilitados, fracturados o con endodoncia en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Coronas dentales en San Carlos, Alajuela",
+        "intro": "Una corona es una funda que cubre por completo un diente debilitado, fracturado o muy restaurado y le devuelve su forma, su resistencia y su función. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, ofrecemos coronas en diferentes materiales estéticos para un resultado natural.",
+        "whenTitle": "¿Cuándo se recomienda una corona?",
+        "when": ["Después de una endodoncia, para proteger el diente.", "Cuando un diente tiene una calza muy grande o se quebró.", "Si un diente está muy desgastado.", "Para mejorar la forma o el color de un diente muy dañado."],
+        "howTitle": "Cómo es el proceso",
+        "how": ["Valoramos el diente y elegimos el material según su ubicación, la mordida y la estética que buscás.", "Se prepara el diente, se toman registros y se coloca la corona definitiva, ajustada para que la mordida quede cómoda."],
+        "faqs": [
+          ["¿Las coronas se ven naturales?", "Sí. Trabajamos con materiales estéticos que imitan el color y el brillo de los dientes naturales."],
+          ["¿Qué diferencia hay entre una corona y una carilla?", "La carilla cubre solo la cara visible del diente y es principalmente estética. La corona cubre todo el diente y lo protege cuando está debilitado."]
+        ],
+        "related": [5, 7, 3]
+      },
+      {
+        "slug": "protesis-fija",
+        "name": "Prótesis fija",
+        "title": "Prótesis fija y puentes en San Carlos | Dra. Maday Pallares",
+        "description": "Prótesis fijas (puentes dentales) para reemplazar dientes perdidos en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Prótesis fija (puentes dentales) en San Carlos, Alajuela",
+        "intro": "Una prótesis fija reemplaza uno o varios dientes perdidos y va cementada, por lo que no se quita. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, trabajamos con diferentes materiales para lograr comodidad, estabilidad y una apariencia natural.",
+        "whenTitle": "¿Cuándo se usa una prótesis fija?",
+        "when": ["Cuando falta un diente o unos pocos dientes seguidos.", "Si los dientes vecinos al espacio están sanos y pueden servir de soporte.", "Si preferís una solución que no se retire de la boca."],
+        "howTitle": "Cómo funciona un puente dental",
+        "how": ["El puente se apoya en los dientes vecinos al espacio, que se preparan para recibirlo. El diente que falta se reemplaza con una pieza unida a esos soportes.", "En la valoración revisamos si los dientes de soporte están en buen estado y te comparamos esta opción con una prótesis removible."],
+        "faqs": [
+          ["¿Una prótesis fija se puede quitar?", "No. Va cementada y la limpiás en tu boca como tus dientes, con atención especial debajo del puente."],
+          ["¿Cuánto dura una prótesis fija?", "Depende de los cuidados, la higiene y los controles. Te explicamos cómo cuidarla para que dure lo más posible."]
+        ],
+        "related": [2, 6, 4]
+      },
+      {
+        "slug": "valoracion-odontologica",
+        "name": "Valoración odontológica",
+        "title": "Valoración dental en San Carlos, Alajuela | Dra. Maday Pallares",
+        "description": "Valoración odontológica completa con la Dra. Maday Pallares en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Diagnóstico y plan de tratamiento.",
+        "h1": "Valoración odontológica en San Carlos, Alajuela",
+        "intro": "La valoración odontológica es una revisión completa de dientes, encías, tejidos blandos y estructuras de soporte. Con ella la Dra. Maday Pallares González establece un diagnóstico y te recomienda un plan de tratamiento personalizado. Todo tratamiento en la clínica empieza con una valoración.",
+        "whenTitle": "¿Cuándo agendar una valoración?",
+        "when": ["Si tenés dolor, sensibilidad o algo que te preocupa en tu boca.", "Si hace tiempo no vas al dentista.", "Antes de un tratamiento estético, una prótesis o una corona.", "Para revisar a tus hijos (atendemos niños, no bebés)."],
+        "howTitle": "Qué incluye la valoración",
+        "how": ["Conversamos sobre tus molestias y lo que querés lograr, revisamos tu boca e identificamos posibles problemas.", "Al final te explicamos el diagnóstico, las alternativas de tratamiento y el presupuesto, para que decidás con toda la información."],
+        "faqs": [
+          ["¿La valoración tiene costo?", "El costo depende del tipo de consulta. Podés consultarnos por WhatsApp antes de agendar."],
+          ["¿Cómo agendo la valoración?", "Podés agendar en línea, escribirnos por WhatsApp o llamar al +506 7016 2252. Damos citas el mismo día según disponibilidad."],
+          ["¿Trabajan con aseguradoras?", "Trabajamos con pacientes privados y no ofrecemos financiamiento formal. En la valoración conversamos sobre opciones que se adapten a tu presupuesto."]
+        ],
+        "related": [0, 1, 5]
+      },
+      {
+        "slug": "bruxismo",
+        "name": "Tratamiento del bruxismo",
+        "title": "Férula para bruxismo en San Carlos | Dra. Maday Pallares",
+        "description": "Férulas de protección para bruxismo (rechinar o apretar los dientes) en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Agendá tu valoración.",
+        "h1": "Tratamiento del bruxismo en San Carlos, Alajuela",
+        "intro": "El bruxismo es el hábito de apretar o rechinar los dientes, muchas veces mientras se duerme. En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, elaboramos férulas de protección dental según las necesidades de cada paciente para proteger los dientes del desgaste.",
+        "whenTitle": "Señales de bruxismo",
+        "when": ["Dientes desgastados, planos o con pequeñas fracturas.", "Dolor o cansancio en la mandíbula al despertar.", "Dolor de cabeza en la mañana.", "Alguien te dice que rechinás los dientes al dormir."],
+        "howTitle": "Cómo te ayudamos",
+        "how": ["En la valoración revisamos el desgaste de tus dientes y tu mordida.", "Si una férula es adecuada, la elaboramos a la medida de tu boca y te indicamos cómo usarla y cuidarla."],
+        "faqs": [
+          ["¿La férula cura el bruxismo?", "La férula protege los dientes del desgaste y puede aliviar la tensión, pero no elimina la causa del hábito. Te orientamos según tu caso."],
+          ["¿Puedo usar una férula comprada en farmacia?", "Una férula hecha a la medida se ajusta a tu boca y tu mordida. Te recomendamos valorarlo antes de usar una genérica."]
+        ],
+        "related": [8, 1, 6]
+      },
+      {
+        "slug": "retenedores",
+        "name": "Retenedores dentales",
+        "title": "Retenedores dentales en San Carlos | Dra. Maday Pallares",
+        "description": "Retenedores dentales personalizados para mantener los dientes después de la ortodoncia en Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica.",
+        "h1": "Retenedores dentales en San Carlos, Alajuela",
+        "intro": "Los retenedores ayudan a mantener los dientes en su posición después de un tratamiento de ortodoncia (brackets). En la Clínica Dental Dra. Maday Pallares G., en Santa Clara de Florencia, San Carlos, diseñamos retenedores personalizados con indicaciones específicas para conservar los resultados.",
+        "whenTitle": "¿Cuándo se necesita un retenedor?",
+        "when": ["Al terminar un tratamiento de ortodoncia.", "Si perdiste o quebraste tu retenedor.", "Si tu retenedor ya no ajusta bien."],
+        "howTitle": "Cómo lo hacemos",
+        "how": ["Valoramos la posición de tus dientes y tomamos registros para elaborar el retenedor a tu medida.", "Te explicamos cuántas horas usarlo y cómo limpiarlo, y lo revisamos en tus controles."],
+        "faqs": [
+          ["¿Qué pasa si dejo de usar el retenedor?", "Los dientes tienden a moverse de nuevo hacia su posición anterior. Usarlo como te indicamos ayuda a conservar el resultado de la ortodoncia."],
+          ["¿Hacen ortodoncia (brackets)?", "En la clínica elaboramos retenedores para después de la ortodoncia. Consultanos por WhatsApp si tenés dudas sobre tu caso."]
+        ],
+        "related": [8, 0, 9]
+      }
+    ]
+  },
+  "en": {
+    "base": "/en/services/",
+    "ui": {
+      "home": "Home",
+      "services": "Services",
+      "kicker": "Dentist in San Carlos, Alajuela, Costa Rica",
+      "faqTitle": "Frequently asked questions",
+      "relatedTitle": "Other treatments at the clinic",
+      "asideTitle": "Where to find us",
+      "address": "Santa Clara, Florencia, San Carlos, Alajuela, Costa Rica, 21002. Turquoise building with the “Clínica Dental” sign.",
+      "hoursTitle": "Opening hours",
+      "hours": ["Monday–Friday: 9:30 a.m. – 6:30 p.m.", "Saturday: 10:00 a.m. – 3:00 p.m.", "Sunday: closed"],
+      "phone": "Phone",
+      "ctaTitle": "Book your assessment",
+      "ctaText": "Every treatment starts with a dental assessment with Dr. Maday Pallares González, a dental surgeon with over 27 years of experience. We see dental emergencies and offer same-day appointments when available.",
+      "doctorLine": "You are seen directly by Dr. Maday Pallares González, a dental surgeon with over 27 years of experience in general and cosmetic dentistry, in Santa Clara de Florencia, San Carlos.",
+      "maps": "View on Google Maps",
+      "cardHint": "View treatment"
+    },
+    "items": [
+      {
+        "slug": "dental-cleaning",
+        "name": "Dental cleaning",
+        "title": "Dental Cleaning in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Professional dental cleaning in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Tartar, plaque and stain removal. Book your appointment.",
+        "h1": "Dental cleaning in San Carlos, Alajuela",
+        "intro": "A professional dental cleaning removes tartar, plaque and surface stains that brushing and flossing can't. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we provide cleanings for children, adults and older adults.",
+        "whenTitle": "When should you get a dental cleaning?",
+        "when": ["When you notice tartar (hard yellow or brown deposits) near the gums.", "If your gums bleed when brushing or you have persistent bad breath.", "If you have stains from coffee, tea, wine or tobacco.", "As part of your preventive check-ups; the dentist will tell you how often based on your teeth and gums."],
+        "howTitle": "What to expect at the clinic",
+        "how": ["First we check your teeth and gums to confirm a cleaning is what you need and to catch cavities or other problems early.", "Then we remove tartar and plaque, polish your teeth to lift surface stains and give you brushing and hygiene advice for your case."],
+        "faqs": [
+          ["Does a dental cleaning hurt?", "For most people it is only mildly uncomfortable. If your gums are inflamed or sensitive, tell us and we'll adapt the procedure to keep you comfortable."],
+          ["Will a cleaning whiten my teeth?", "It removes surface stains and restores natural shine, but it doesn't change the tooth's color. Teeth whitening, which we also offer, lightens the shade."],
+          ["Do you see children?", "Yes, we see children, adults and older adults. We don't see babies."]
+        ],
+        "related": [8, 1, 3]
+      },
+      {
+        "slug": "fillings",
+        "name": "Fillings and restorations",
+        "title": "Dental Fillings in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Tooth-colored fillings for cavities, fractures and wear in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Dental fillings and restorations in San Carlos, Alajuela",
+        "intro": "A filling repairs a tooth damaged by decay, fracture or wear, restoring its shape, function and natural appearance. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we use high-quality, tooth-colored restorative materials.",
+        "whenTitle": "When do you need a filling?",
+        "when": ["When there is a cavity that hasn't reached the nerve.", "If a tooth chipped or broke.", "If an old filling is worn, leaking or came loose.", "When decay or wear causes sensitivity to cold or sweets."],
+        "howTitle": "How we place a filling",
+        "how": ["We assess the tooth to decide whether a filling is enough or whether it needs another treatment, such as a crown or root canal.", "We remove the damaged tissue, place the restorative material and shape it so your bite feels comfortable and the tooth looks natural."],
+        "faqs": [
+          ["Are the fillings tooth-colored?", "Yes. We use aesthetic materials that match the natural color of your teeth."],
+          ["What happens if I leave a cavity untreated?", "Decay progresses over time. If it reaches the nerve it can cause pain or infection, and a root canal is often needed. Treating it early is almost always simpler."],
+          ["How much does a filling cost?", "It depends on the size of the cavity and the tooth. After your assessment we explain the options and the estimate. You can message us on WhatsApp before booking."]
+        ],
+        "related": [5, 6, 8]
+      },
+      {
+        "slug": "dental-prosthetics",
+        "name": "Dental prosthetics",
+        "title": "Dental Prosthetics in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Fixed and removable dental prosthetics to replace missing teeth in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Dental prosthetics in San Carlos, Alajuela",
+        "intro": "Dental prosthetics replace missing teeth to restore chewing, speech and the look of your smile. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we offer fixed and removable prosthetics tailored to each patient.",
+        "whenTitle": "When is a dental prosthesis recommended?",
+        "when": ["When one or more teeth are missing.", "If gaps make it hard to chew or speak.", "If your current prosthesis is loose, broken or no longer fits.", "When neighboring teeth start shifting into the gap."],
+        "howTitle": "Fixed or removable",
+        "how": ["A fixed prosthesis (such as a bridge) is cemented in place and isn't taken out. A removable prosthesis, partial or full, can be taken out for cleaning.", "During your assessment we check your teeth, gums and bite and explain which option suits your case, including its benefits, care and estimate."],
+        "faqs": [
+          ["Which is better, fixed or removable?", "It depends on how many teeth are missing, the condition of the remaining teeth and your preferences. The dentist explains the alternatives during your assessment."],
+          ["Can you adjust or repair a prosthesis I already have?", "We assess it and tell you whether it can be adjusted or repaired, or whether a new one is the better choice."],
+          ["Do you see older adults?", "Yes. We see children, adults and older adults."]
+        ],
+        "related": [7, 4, 6]
+      },
+      {
+        "slug": "cosmetic-dentistry",
+        "name": "Cosmetic dentistry: whitening and veneers",
+        "title": "Veneers & Whitening in San Carlos, Costa Rica | Dr. Pallares",
+        "description": "Teeth whitening and composite, lithium disilicate, porcelain and zirconia veneers in San Carlos, Alajuela, Costa Rica. Book your cosmetic assessment.",
+        "h1": "Cosmetic dentistry in San Carlos: whitening and veneers",
+        "intro": "We offer teeth whitening and veneers to improve the color, shape and balance of your smile. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we work with composite resin, lithium disilicate, feldspathic porcelain and zirconia veneers, plus ultra-thin no-prep veneers when the case allows.",
+        "whenTitle": "What can cosmetic dentistry improve?",
+        "when": ["Yellowed or darkened teeth (whitening).", "Stains that don't come off with a cleaning.", "Worn, chipped or irregularly shaped teeth (veneers).", "Small gaps between teeth or differences in size."],
+        "howTitle": "How we choose your treatment",
+        "how": ["Each material differs in aesthetics, strength and cost. During your assessment we check the health of your teeth and gums, talk about the result you want and recommend the right option.", "We aim for natural results that suit your face, not teeth that look artificial."],
+        "faqs": [
+          ["What types of veneers do you offer?", "Composite resin, lithium disilicate, feldspathic porcelain and zirconia veneers, plus ultra-thin no-prep veneers when the case allows."],
+          ["Does whitening damage teeth?", "When performed and supervised by a dentist, whitening is safe. It can cause temporary sensitivity; before treatment we make sure your teeth and gums are healthy."],
+          ["Do fillings or crowns whiten?", "No. Whitening only lightens natural teeth. If you have visible restorations, we explain how to achieve an even color."]
+        ],
+        "related": [0, 6, 1]
+      },
+      {
+        "slug": "removable-dentures",
+        "name": "Removable dentures",
+        "title": "Removable Dentures in San Carlos, Costa Rica | Dr. Pallares",
+        "description": "Partial and full removable dentures in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Partial and full removable dentures in San Carlos",
+        "intro": "A removable denture replaces several teeth or a full arch and can be taken out for cleaning. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we make partial and full dentures in a range of materials to suit each patient.",
+        "whenTitle": "Who is a removable denture for?",
+        "when": ["People missing several teeth (partial denture).", "People who have lost all their upper or lower teeth (full denture).", "Anyone with an old denture that no longer fits or hurts."],
+        "howTitle": "What the process looks like",
+        "how": ["We assess your mouth, take records and decide on the type of denture and the most suitable material.", "The denture is tried in and adjusted so it is comfortable, stable and natural-looking. We explain how to clean and care for it."],
+        "faqs": [
+          ["What is the difference between a partial and a full denture?", "A partial denture replaces some teeth and rests on the remaining ones. A full denture replaces all the teeth in an arch."],
+          ["Is it normal to feel discomfort at first?", "An adjustment period is common. If the denture rubs or moves, we check it and adjust it."]
+        ],
+        "related": [2, 7, 8]
+      },
+      {
+        "slug": "root-canal",
+        "name": "Root canal treatment (endodontics)",
+        "title": "Root Canal in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Root canal treatment in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Relieve tooth pain and save your natural tooth. Emergencies seen.",
+        "h1": "Root canal treatment in San Carlos, Alajuela",
+        "intro": "Root canal treatment (endodontics) treats a tooth whose nerve is affected by deep decay, infection or injury. It aims to relieve pain, treat infection and save the natural tooth whenever possible. We provide it at Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos.",
+        "whenTitle": "Signs you may need a root canal",
+        "when": ["Severe toothache, or pain that wakes you at night.", "Sensitivity to hot or cold that lingers after eating or drinking.", "Swollen gums or a small bump near a tooth.", "A tooth that darkened after an injury."],
+        "howTitle": "What the treatment involves",
+        "how": ["First we confirm the diagnosis during your assessment. Under local anesthesia, we clean the inside of the tooth, disinfect the canals and seal them.", "Depending on the case it may take one or more visits. Afterwards the tooth usually needs a filling or crown to protect it."],
+        "faqs": [
+          ["Does a root canal hurt?", "It is done under local anesthesia, so you shouldn't feel pain during the procedure. Some tenderness for a few days afterwards is normal; we explain how to manage it."],
+          ["Do you see toothache emergencies?", "Yes, we see dental emergencies and offer same-day appointments when available. Message us on WhatsApp or call +506 7016 2252."],
+          ["Is it better to pull the tooth?", "Whenever possible, keeping your natural tooth is preferable. During your assessment we explain whether the tooth can be saved."]
+        ],
+        "related": [6, 1, 8]
+      },
+      {
+        "slug": "dental-crowns",
+        "name": "Dental crowns",
+        "title": "Dental Crowns in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Dental crowns for weakened, fractured or root-canal-treated teeth in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Dental crowns in San Carlos, Alajuela",
+        "intro": "A crown is a cap that fully covers a weakened, fractured or heavily restored tooth, restoring its shape, strength and function. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we offer crowns in a range of aesthetic materials for a natural result.",
+        "whenTitle": "When is a crown recommended?",
+        "when": ["After a root canal, to protect the tooth.", "When a tooth has a very large filling or has fractured.", "If a tooth is severely worn.", "To improve the shape or color of a badly damaged tooth."],
+        "howTitle": "What the process looks like",
+        "how": ["We assess the tooth and choose the material based on its position, your bite and the look you want.", "The tooth is prepared, records are taken and the final crown is placed and adjusted so your bite feels comfortable."],
+        "faqs": [
+          ["Do crowns look natural?", "Yes. We use aesthetic materials that mimic the color and shine of natural teeth."],
+          ["What's the difference between a crown and a veneer?", "A veneer covers only the visible front of the tooth and is mainly cosmetic. A crown covers the whole tooth and protects it when it is weakened."]
+        ],
+        "related": [5, 7, 3]
+      },
+      {
+        "slug": "fixed-prosthetics",
+        "name": "Fixed prosthetics",
+        "title": "Dental Bridges in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Fixed dental prosthetics (bridges) to replace missing teeth in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Fixed prosthetics (dental bridges) in San Carlos, Alajuela",
+        "intro": "A fixed prosthesis replaces one or more missing teeth and is cemented in place, so it isn't taken out. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we work with a range of materials for comfort, stability and a natural look.",
+        "whenTitle": "When is a fixed prosthesis used?",
+        "when": ["When one tooth or a few adjacent teeth are missing.", "If the teeth next to the gap are healthy enough to support it.", "If you prefer a solution that stays in your mouth."],
+        "howTitle": "How a dental bridge works",
+        "how": ["The bridge is anchored to the teeth on either side of the gap, which are prepared to receive it. The missing tooth is replaced by a piece joined to those supports.", "During your assessment we check whether the supporting teeth are in good condition and compare this option with a removable denture."],
+        "faqs": [
+          ["Can a fixed prosthesis be removed?", "No. It is cemented in place and you clean it like your own teeth, paying special attention under the bridge."],
+          ["How long does a fixed prosthesis last?", "It depends on care, hygiene and check-ups. We explain how to look after it so it lasts as long as possible."]
+        ],
+        "related": [2, 6, 4]
+      },
+      {
+        "slug": "dental-assessment",
+        "name": "Dental assessment",
+        "title": "Dental Check-up in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Comprehensive dental assessment with Dr. Maday Pallares in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Diagnosis and treatment plan.",
+        "h1": "Dental assessment in San Carlos, Alajuela",
+        "intro": "A dental assessment is a complete examination of your teeth, gums, soft tissues and supporting structures. Dr. Maday Pallares González uses it to make a diagnosis and recommend a personalized treatment plan. Every treatment at the clinic starts with an assessment.",
+        "whenTitle": "When should you book an assessment?",
+        "when": ["If you have pain, sensitivity or something in your mouth that worries you.", "If it has been a while since your last dental visit.", "Before cosmetic treatment, a prosthesis or a crown.", "To check your children's teeth (we see children, not babies)."],
+        "howTitle": "What the assessment includes",
+        "how": ["We talk about your concerns and goals, examine your mouth and identify possible problems.", "At the end we explain the diagnosis, the treatment options and the estimate, so you can decide with full information."],
+        "faqs": [
+          ["Is there a fee for the assessment?", "The fee depends on the type of consultation. You can message us on WhatsApp before booking."],
+          ["How do I book?", "Book online, message us on WhatsApp or call +506 7016 2252. We offer same-day appointments when available."],
+          ["Do you work with insurance?", "We work with private patients and don't offer formal financing. During your assessment we can discuss options that fit your budget."]
+        ],
+        "related": [0, 1, 5]
+      },
+      {
+        "slug": "bruxism",
+        "name": "Bruxism management",
+        "title": "Night Guards for Bruxism in San Carlos | Dr. Maday Pallares",
+        "description": "Custom dental splints for bruxism (teeth grinding or clenching) in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica. Book your assessment.",
+        "h1": "Bruxism management in San Carlos, Alajuela",
+        "intro": "Bruxism is the habit of clenching or grinding your teeth, often during sleep. At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we make protective dental splints tailored to each patient to protect teeth from wear.",
+        "whenTitle": "Signs of bruxism",
+        "when": ["Worn, flattened or chipped teeth.", "Jaw pain or tiredness when you wake up.", "Morning headaches.", "Someone tells you that you grind your teeth at night."],
+        "howTitle": "How we help",
+        "how": ["During your assessment we check the wear on your teeth and your bite.", "If a splint is appropriate, we make it to fit your mouth and explain how to wear and care for it."],
+        "faqs": [
+          ["Does a splint cure bruxism?", "A splint protects teeth from wear and can ease tension, but it doesn't remove the cause of the habit. We advise you based on your case."],
+          ["Can I use an over-the-counter guard?", "A custom splint fits your mouth and bite. We recommend an assessment before using a generic one."]
+        ],
+        "related": [8, 1, 6]
+      },
+      {
+        "slug": "retainers",
+        "name": "Dental retainers",
+        "title": "Dental Retainers in San Carlos, Costa Rica | Dr. Maday Pallares",
+        "description": "Custom dental retainers to keep your teeth in place after orthodontic treatment in Santa Clara de Florencia, San Carlos, Alajuela, Costa Rica.",
+        "h1": "Dental retainers in San Carlos, Alajuela",
+        "intro": "Retainers help keep your teeth in position after orthodontic treatment (braces). At Clínica Dental Dra. Maday Pallares G. in Santa Clara de Florencia, San Carlos, we design custom retainers with specific instructions to preserve your results.",
+        "whenTitle": "When do you need a retainer?",
+        "when": ["When you finish orthodontic treatment.", "If you lost or broke your retainer.", "If your retainer no longer fits well."],
+        "howTitle": "How we make it",
+        "how": ["We assess the position of your teeth and take records to make a retainer that fits you.", "We explain how many hours to wear it and how to clean it, and check it at your follow-ups."],
+        "faqs": [
+          ["What happens if I stop wearing my retainer?", "Teeth tend to drift back toward their previous position. Wearing it as instructed helps preserve your orthodontic results."],
+          ["Do you offer braces?", "We make retainers for after orthodontic treatment. Message us on WhatsApp if you have questions about your case."]
+        ],
+        "related": [8, 0, 9]
+      }
+    ]
+  }
+}

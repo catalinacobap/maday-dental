@@ -68,6 +68,12 @@ elif '--production' in sys.argv:
 
 locales = {lang:json.loads((ROOT/'locales'/f'{lang}.json').read_text()) for lang in ('es','en')}
 paths = {'es': {'home':'/','services':'/#servicios'}, 'en': {'home':'/en/','services':'/en/#servicios'}}
+# One crawlable page per treatment and language, aligned by index with locales[lang]['services'].
+details = json.loads((ROOT/'locales'/'services-detail.json').read_text())
+for code in ('es','en'):
+    if len(details[code]['items']) != len(locales[code]['services']):
+        raise SystemExit(f'services-detail.json ({code}) must have one entry per service.')
+def service_path(lang, index): return details[lang]['base']+details[lang]['items'][index]['slug']+'/'
 missing = set()
 
 def prepare(page):
@@ -133,8 +139,13 @@ def translate(root, lang, data):
         for attr in ('alt','aria-label','title','placeholder'):
             if attr in n.attrs: n.attrs[attr]=text(n.attrs[attr])
 
-def metadata(head, lang, page, data):
-    seo=data['seo'][page]; url=origin+paths[lang][page]
+def metadata(head, lang, page, data, service=None):
+    if service is None:
+        seo=data['seo'][page]; page_paths={code:paths[code][page] for code in paths}; faqs=data['faqs']
+    else:
+        item=details[lang]['items'][service]
+        seo={'title':item['title'],'description':item['description']}; page_paths={code:service_path(code,service) for code in paths}; faqs=item['faqs']
+    url=origin+page_paths[lang]
     head.children.extend(fragment('<title>'+html.escape(seo['title'])+'</title>'))
     head.children.extend(fragment('<meta name="author" content="Clínica Dental Dra. Maday Pallares G."><meta name="theme-color" content="#072a63"><meta name="geo.region" content="CR-A"><meta name="geo.placename" content="Santa Clara, Florencia, San Carlos, Alajuela, Costa Rica"><meta name="geo.position" content="10.3615575;-84.4977497"><meta name="ICBM" content="10.3615575, -84.4977497"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'))
     def meta(key,value,prop=False): head.children.append(Node('meta', [('property' if prop else 'name',key),('content',value)]))
@@ -144,8 +155,8 @@ def metadata(head, lang, page, data):
     if origin:
         head.children.append(Node('link',[('rel','canonical'),('href',url)]))
         for code in ('es','en'):
-            head.children.append(Node('link',[('rel','alternate'),('hreflang',locales[code]['locale']),('href',origin+paths[code][page])]))
-        head.children.append(Node('link',[('rel','alternate'),('hreflang','x-default'),('href',origin+paths['es'][page])]))
+            head.children.append(Node('link',[('rel','alternate'),('hreflang',locales[code]['locale']),('href',origin+page_paths[code])]))
+        head.children.append(Node('link',[('rel','alternate'),('hreflang','x-default'),('href',origin+page_paths['es'])]))
         meta('og:url',url,True); meta('og:image',origin+f'/assets/og-{lang}.jpg',True); meta('twitter:image',origin+f'/assets/og-{lang}.jpg')
     else:
         meta('og:image',f'/assets/og-{lang}.jpg',True); meta('twitter:image',f'/assets/og-{lang}.jpg')
@@ -160,22 +171,55 @@ def metadata(head, lang, page, data):
         'sameAs':[data['clinic']['maps'],'https://ul.waze.com/ul?place=ChIJq6qqqnFuoI8RWuKAmCNjJdI&ll=10.36155750,-84.49774970&navigate=yes'],
         'areaServed':[{'@type':'Place','name':'Santa Clara, Florencia'},{'@type':'Place','name':'Florencia, San Carlos'},{'@type':'AdministrativeArea','name':'San Carlos, Alajuela'},{'@type':'AdministrativeArea','name':'Alajuela, Costa Rica'}],
         'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:30','closes':'18:30'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Saturday','opens':'10:00','closes':'15:00'}],
+        'medicalSpecialty':'https://schema.org/Dentistry',
         'isAcceptingNewPatients':True,'knowsLanguage':['es-CR','en'],
         'potentialAction':{'@type':'ReserveAction','target':data['clinic']['booking'],'name':data['ui']['booking']},
         'employee':{'@id':doctor_id},
-        'hasOfferCatalog':{'@type':'OfferCatalog','name':data['ui']['servicesCarousel'],'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':title,'description':description,'serviceType':category,'provider':{'@id':clinic_id},'areaServed':'San Carlos, Alajuela, Costa Rica'}} for title,description,category,_ in data['services']]}}
+        'hasOfferCatalog':{'@type':'OfferCatalog','name':data['ui']['servicesCarousel'],'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','@id':base+service_path(lang,i)+'#service','url':base+service_path(lang,i),'name':title,'description':description,'serviceType':category,'provider':{'@id':clinic_id},'areaServed':'San Carlos, Alajuela, Costa Rica'}} for i,(title,description,category,_) in enumerate(data['services'])]}}
     doctor={'@type':'Person','@id':doctor_id,'name':'Maday Pallares González','honorificPrefix':'Dra.' if lang=='es' else 'Dr.','jobTitle':data['ui']['specialty'],'worksFor':{'@id':clinic_id},'knowsAbout':[title for title,*_ in data['services']]}
-    faq={'@type':'FAQPage','@id':url+'#faq','inLanguage':data['locale'],'mainEntity':[{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':strip(answer)}} for question,answer in data['faqs']]}
+    faq={'@type':'FAQPage','@id':url+'#faq','inLanguage':data['locale'],'mainEntity':[{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':strip(answer)}} for question,answer in faqs]}
     website={'@type':'WebSite','@id':base+'/#website','url':url,'name':'Clínica Dental Dra. Maday Pallares G.','inLanguage':['es-CR','en'],'publisher':{'@id':clinic_id}}
     webpage={'@type':'WebPage','@id':url+'#webpage','url':url,'name':seo['title'],'description':seo['description'],'inLanguage':data['locale'],'isPartOf':{'@id':base+'/#website'},'about':{'@id':clinic_id},'mainEntity':{'@id':clinic_id}}
     if origin:
         clinic.update(url=origin+paths[lang]['home'],logo=origin+'/assets/logo-clinica.png',image=[origin+'/assets/fachada-clinica-1600.jpg',origin+'/assets/atencion-dental-960.webp',origin+'/assets/dra-maday-pallares-960.webp'])
         doctor['image']=origin+'/assets/dra-maday-pallares-960.webp'; website['url']=origin+'/'
-    business={'@context':'https://schema.org','@graph':[clinic,doctor,website,webpage,faq]}
+    graph=[clinic,doctor,website,webpage,faq]
+    if service is not None:
+        ui=details[lang]['ui']; title,description,category,_=data['services'][service]
+        crumbs=[(ui['home'],paths[lang]['home']),(ui['services'],paths[lang]['services']),(item['name'],page_paths[lang])]
+        breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':i+1,'name':name,'item':base+path} for i,(name,path) in enumerate(crumbs)]}
+        offered={'@type':'Service','@id':url+'#service','url':url,'name':title,'alternateName':item['name'],'description':item['intro'],'serviceType':category,
+            'provider':{'@id':clinic_id},'areaServed':clinic['areaServed'],'availableLanguage':['es','en'],
+            'availableChannel':{'@type':'ServiceChannel','serviceUrl':data['clinic']['booking'],'servicePhone':{'@type':'ContactPoint','telephone':'+50670162252','contactType':'appointments'},
+                'serviceLocation':{'@id':clinic_id}}}
+        webpage.update(mainEntity={'@id':url+'#service'},breadcrumb={'@id':url+'#breadcrumb'},about={'@id':url+'#service'})
+        graph=[clinic,doctor,website,webpage,offered,breadcrumb,faq]
+    business={'@context':'https://schema.org','@graph':graph}
     head.children.append(Node('script',[('type','application/ld+json')],[json.dumps(business,ensure_ascii=False)]))
 
-def render(lang,page):
-    data=locales[lang]; root=prepare(page)
+def service_main(lang, index):
+    data=locales[lang]; ui=details[lang]['ui']; item=details[lang]['items'][index]; e=lambda value: html.escape(value, quote=True)
+    clinic=data['clinic']; title,_,category,_=data['services'][index]
+    crumbs=f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{paths[lang]["home"]}">{e(ui["home"])}</a></li><li><a href="{paths[lang]["services"]}">{e(ui["services"])}</a></li><li aria-current="page">{e(item["name"])}</li></ol></nav>'
+    hero=(f'<section class="hero service-hero"><div class="container">{crumbs}<p class="service-kicker">{e(ui["kicker"])}</p><h1>{e(item["h1"])}</h1><p class="service-lead">{e(item["intro"])}</p>'
+        f'<div class="hero-actions"><a class="button button-primary" data-book href="{e(clinic["booking"])}">{e(data["ui"]["booking"])}</a><a class="button button-outline" data-whatsapp href="{e(clinic["whatsapp"])}"><i data-lucide="message-circle"></i> {e(data["ui"]["whatsapp"])}</a></div></div></section>')
+    when=''.join(f'<li>{e(point)}</li>' for point in item['when'])
+    how=''.join(f'<p>{e(paragraph)}</p>' for paragraph in item['how'])
+    faqs=''.join(f'<details{" open" if i==0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i,(q,a) in enumerate(item['faqs']))
+    hours=''.join(f'<li>{e(line)}</li>' for line in ui['hours'])
+    article=(f'<article class="service-article"><h2>{e(item["whenTitle"])}</h2><ul>{when}</ul><h2>{e(item["howTitle"])}</h2>{how}<p class="service-doctor">{e(ui["doctorLine"])}</p>'
+        f'<h2 id="faq">{e(ui["faqTitle"])}</h2><div class="service-faq">{faqs}</div></article>')
+    aside=(f'<aside class="service-aside"><h2>{e(ui["asideTitle"])}</h2><p><strong>Clínica Dental Dra. Maday Pallares G.</strong><br>{e(ui["address"])}</p>'
+        f'<p>{e(ui["phone"])}: <a href="tel:+50670162252">+506 7016 2252</a></p><h3>{e(ui["hoursTitle"])}</h3><ul>{hours}</ul>'
+        f'<a class="button button-outline-dark" href="{e(clinic["maps"])}">{e(ui["maps"])}</a>'
+        f'<div class="service-cta-box"><h3>{e(ui["ctaTitle"])}</h3><p>{e(ui["ctaText"])}</p><a class="button button-primary" data-book href="{e(clinic["booking"])}">{e(data["ui"]["booking"])}</a></div></aside>')
+    related=''.join(f'<a class="related-card" href="{service_path(lang,i)}"><span>{e(data["services"][i][2])}</span><strong>{e(details[lang]["items"][i]["name"])}</strong></a>' for i in item['related'])
+    more=f'<a class="related-all" href="{paths[lang]["services"]}">{e(data["ui"]["allServices"])} →</a>'
+    return fragment(hero+f'<section class="section service-body"><div class="container service-grid">{article}{aside}</div></section>'
+        f'<section class="section service-related"><div class="container"><h2>{e(ui["relatedTitle"])}</h2><div class="related-grid">{related}</div>{more}</div></section>')
+
+def render(lang,page,service=None):
+    data=locales[lang]; root=prepare('home' if page=='service' else page)
     translate(root,lang,data)
     find(root,lambda n:n.tag=='html').attrs['lang']=data['locale']
     home=paths[lang]['home']; catalog=paths[lang]['services']
@@ -188,7 +232,7 @@ def render(lang,page):
     nav=find(root,lambda n:n.has('nav'))
     switch=Node('div',[('class','language-switcher'),('aria-label',data['ui']['language'])])
     for code in ('es','en'):
-        attrs=[('href',paths[code][page]),('lang',locales[code]['locale']),('hreflang',locales[code]['locale']),('data-language',code),('aria-label','Español' if code=='es' else 'English')]
+        attrs=[('href',service_path(code,service) if page=='service' else paths[code][page]),('lang',locales[code]['locale']),('hreflang',locales[code]['locale']),('data-language',code),('aria-label','Español' if code=='es' else 'English')]
         if code==lang: attrs.append(('aria-current','true'))
         switch.children.append(Node('a',attrs,[code.upper()]))
         if code=='es': switch.children.append(Node('span',[('aria-hidden','true')],['/']))
@@ -199,7 +243,7 @@ def render(lang,page):
             accordion.children.extend(fragment(f'<div class="faq-item{" open" if i==0 else ""}"><button type="button" aria-expanded="{str(i==0).lower()}" aria-controls="answer-{i}"><span>{html.escape(question)}</span><i data-lucide="plus"></i></button><div class="faq-answer" id="answer-{i}"{" hidden" if i else ""}><p>{answer}</p></div></div>'))
         grid=find(root,lambda n:n.has('services-list'))
         for service_index,(title,description,category,_) in enumerate(data['services']):
-            link=data['clinic']['booking']; label=data['ui']['serviceCardBooking']
+            link=service_path(lang,service_index); label=details[lang]['ui']['cardHint']
             detail = '<path d="M13 11h6m-3-3v6"/>' if service_index % 3 == 0 else '<path d="m11 11 3 2 6-2"/>' if service_index % 3 == 1 else ''
             icon = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6c-3-2-8-2-10 2-2 4 0 8 1 11s1 8 4 8c2 0 2-7 5-7s3 7 5 7c3 0 3-5 4-8s3-7 1-11c-2-4-7-4-10-2Z"/>'+detail+'</svg>'
             arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
@@ -210,7 +254,9 @@ def render(lang,page):
         for i,category in enumerate(data['categories']):
             chips.children.append(Node('button',[('type','button'),('aria-pressed',str(i==0).lower()),('aria-controls','services-list')],[category]))
         find(root,lambda n:n.has('results-count')).children=[f"{len(data['services'])} {data['ui']['treatments']}"]
-    metadata(find(root,lambda n:n.tag=='head'),lang,page,data)
+    if page=='service':
+        find(root,lambda n:n.tag=='main').children=service_main(lang,service)
+    metadata(find(root,lambda n:n.tag=='head'),lang,page,data,service)
     body=find(root,lambda n:n.tag=='body')
     payload={key:data[key] for key in ('locale','clinic','faqs','services','categories','ui')}
     payload.update(language=lang,page=page,routes=paths[lang])
@@ -240,12 +286,18 @@ for lang in ('es','en'):
     legacy=ROOT/('es/servicios/index.html' if lang=='es' else 'en/services/index.html')
     legacy.write_text(redirect)
     if lang=='es': (ROOT/'servicios/index.html').write_text(redirect)
+    for index in range(len(details[lang]['items'])):
+        target=ROOT/service_path(lang,index).strip('/')/'index.html'
+        target.parent.mkdir(parents=True,exist_ok=True); target.write_text(render(lang,'service',index))
 if missing: raise SystemExit('Missing translations: '+repr(sorted(missing)))
 today=date.today().isoformat()
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
 if origin:
     alternates=''.join(f'<xhtml:link rel="alternate" hreflang="{locales[code]["locale"]}" href="{html.escape(origin+paths[code]["home"])}"/>' for code in paths)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(origin+paths["es"]["home"])}"/>'
     xml+=''.join(f'<url><loc>{html.escape(origin+paths[lang]["home"])}</loc><lastmod>{today}</lastmod>{alternates}</url>' for lang in paths)
+    for index in range(len(details['es']['items'])):
+        alternates=''.join(f'<xhtml:link rel="alternate" hreflang="{locales[code]["locale"]}" href="{html.escape(origin+service_path(code,index))}"/>' for code in paths)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(origin+service_path("es",index))}"/>'
+        xml+=''.join(f'<url><loc>{html.escape(origin+service_path(lang,index))}</loc><lastmod>{today}</lastmod>{alternates}</url>' for lang in paths)
 (ROOT/'sitemap.xml').write_text(xml+'</urlset>\n')
 # Search engines and AI assistants (search, answers and training) may read the public site.
 crawlers=['Googlebot','Bingbot','Google-Extended','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Applebot','Applebot-Extended','DuckAssistBot','Meta-ExternalAgent','Amazonbot','CCBot']
@@ -275,7 +327,7 @@ llms=f"""# Clínica Dental Dra. Maday Pallares G.
 - Emergencias dentales y citas el mismo día según disponibilidad / Dental emergencies and same-day appointments when available.
 
 ## Servicios / Services
-"""+''.join(f"- {s_es[0]} / {s_en[0]}: {s_es[1]}\n" for s_es,s_en in zip(es['services'],en['services']))+"""
+"""+''.join(f"- [{s_es[0]}]({(origin or '')+service_path('es',i)}) / [{s_en[0]}]({(origin or '')+service_path('en',i)}): {s_es[1]}\n" for i,(s_es,s_en) in enumerate(zip(es['services'],en['services'])))+"""
 ## Preguntas frecuentes
 """+''.join(f"- {q}: {re.sub(r'<[^>]+>','',a)}\n" for q,a in es['faqs'])+"""
 ## Frequently asked questions
