@@ -118,7 +118,6 @@ if (window.lucide) lucide.createIcons();
   if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const interval = 4000;
   const english = document.documentElement.lang.startsWith('en');
-  slides.forEach(img => { img.loading = 'eager'; });
   frame.style.setProperty('--hero-interval', interval + 'ms');
   const progress = document.createElement('div');
   progress.className = 'hero-progress';
@@ -148,7 +147,12 @@ if (window.lucide) lucide.createIcons();
   // Rotate only after the visitor interacts. A slide fading in on its own would be
   // measured as a late Largest Contentful Paint; input ends LCP measurement.
   const triggers = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
-  const start = () => { triggers.forEach(type => removeEventListener(type, start)); show(current); };
+  const start = () => {
+    triggers.forEach(type => removeEventListener(type, start));
+    // The other photos carry data-src so they are not downloaded before rotation begins.
+    slides.forEach(img => { if (img.dataset.srcset) img.srcset = img.dataset.srcset; if (img.dataset.src) img.src = img.dataset.src; img.loading = 'eager'; });
+    show(current);
+  };
   triggers.forEach(type => addEventListener(type, start, { passive: true }));
   bars[0].setAttribute('aria-current', 'true');
 })();

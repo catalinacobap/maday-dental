@@ -47,6 +47,9 @@ class Parser(HTMLParser):
     def handle_data(self, value): self.stack[-1].children.append(value)
 
 def fragment(source): return Parser(source).root.children
+LATIN='U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
+FONT_FACES=''.join(f"@font-face{{font-family:'{family}';font-style:{style};font-weight:{weight};font-display:swap;src:url(/assets/fonts/{file}.woff2) format('woff2');unicode-range:{LATIN}}}"
+    for family,style,weight,file in (('Inter','normal','400 700','inter-latin'),('Inter','italic','400 600','inter-italic-latin'),('Libre Bodoni','normal','400 700','libre-bodoni-latin'),('Libre Bodoni','italic','400 500','libre-bodoni-italic-latin')))
 def find(root, predicate): return next(node for node in root.walk() if predicate(node))
 def node(tag, **attrs): return Node(tag, attrs.items())
 
@@ -91,12 +94,16 @@ def prepare(page):
         parent.children=kept
     clean(root)
     head = find(root,lambda n:n.tag=='head')
+    head.children=[n for n in head.children if not (isinstance(n,Node) and n.attrs.get('rel')=='preconnect' and 'fonts.g' in n.attrs.get('href',''))]
+    viewport=next(i for i,n in enumerate(head.children) if isinstance(n,Node) and n.attrs.get('name')=='viewport')
+    head.children[viewport+1:viewport+1]=[Node('link',[('rel','preload'),('as','font'),('type','font/woff2'),('href',f'/assets/fonts/{name}.woff2'),('crossorigin',None)]) for name in ('inter-latin','libre-bodoni-italic-latin')]
     head.children=[n for n in head.children if not (isinstance(n,Node) and (n.tag=='title' or n.tag=='meta' and n.attrs.get('name')=='description' or n.tag=='meta' and n.attrs.get('property','').startswith('og:') or n.tag=='script' and n.attrs.get('type')=='application/ld+json'))]
     for n in root.walk():
         if n.tag=='script' and n.attrs.get('src') in ('script.js','services.js'): n.attrs['src']='/'+n.attrs['src']
         if n.tag=='link' and n.attrs.get('href')=='styles.css': n.attrs['href']='/styles.css'
         if n.tag=='link' and 'fonts.googleapis.com/css2' in n.attrs.get('href',''):
-            n.attrs['href']='https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap'
+            # Self-hosted latin subsets (from Google Fonts, OFL): no render-blocking third-party CSS.
+            n.tag='style'; n.attrs={}; n.children=[FONT_FACES]
         if n.attrs.get('id')=='catalog-toggle':
             n.tag='a'; n.attrs={'class':'button button-primary all-services-cta','href':'/servicios/'}; n.children=['Ver todos los servicios']
         if n.tag=='a' and 'maps.app.goo.gl' in n.attrs.get('href',''): n.attrs['href']=locales['es']['clinic']['maps']
