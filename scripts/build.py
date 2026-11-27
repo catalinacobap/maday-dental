@@ -275,6 +275,14 @@ def render(lang,page,service=None):
     payload.update(language=lang,page=page,routes=paths[lang])
     index=next(i for i,n in enumerate(body.children) if isinstance(n,Node) and n.tag=='script')
     body.children[index:index]=[Node('script',[('id','page-data'),('type','application/json')],[json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')]),Node('script',[('src','/i18n.js')])]
+    # Inline the small local stylesheets (~14 KB gzipped) so first paint needs no extra round trip.
+    head=find(root,lambda n:n.tag=='head')
+    sheets=[n for n in head.children if isinstance(n,Node) and n.tag=='link' and n.attrs.get('rel')=='stylesheet' and n.attrs.get('href','').startswith('/')]
+    if sheets:
+        css=''.join(re.sub(r'/\*.*?\*/','',(ROOT/n.attrs['href'].lstrip('/')).read_text(),flags=re.S).strip() for n in sheets)
+        first=head.children.index(sheets[0])
+        head.children=[n for n in head.children if n not in sheets]
+        head.children.insert(first,Node('style',[],[css]))
     # Changed assets get new URLs so browsers cannot reuse a previous implementation.
     for element in root.walk():
         attr = 'src' if element.tag == 'script' else 'href' if element.tag == 'link' and element.attrs.get('rel') == 'stylesheet' else None
